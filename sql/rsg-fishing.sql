@@ -1,0 +1,3 @@
+-- rsg-fishing creates these tables by itself (Config.AutoDatabase). Import them by hand only when that is off.
+CREATE TABLE IF NOT EXISTS rsg_fishing (citizenid VARCHAR(20) NOT NULL PRIMARY KEY, licence_until INT UNSIGNED NOT NULL DEFAULT 0, caught INT UNSIGNED NOT NULL DEFAULT 0, released INT UNSIGNED NOT NULL DEFAULT 0, earned INT UNSIGNED NOT NULL DEFAULT 0, sold_day INT UNSIGNED NOT NULL DEFAULT 0, sold INT UNSIGNED NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS rsg_fishing_records (species VARCHAR(40) NOT NULL PRIMARY KEY, citizenid VARCHAR(20) NOT NULL DEFAULT '', name VARCHAR(80) NOT NULL DEFAULT '', grams INT UNSIGNED NOT NULL DEFAULT 0, caught_at INT UNSIGNED NOT NULL DEFAULT 0);
