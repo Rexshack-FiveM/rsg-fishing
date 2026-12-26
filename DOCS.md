@@ -104,6 +104,9 @@ The people at the three docks and at Catfish View, where rented boats appear, ho
 ## 1.0.1: fixes
 A player who is cuffed or in jail (rsg-police) can no longer fish, buy, sell or rent a boat.
 
+## 1.0.2: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

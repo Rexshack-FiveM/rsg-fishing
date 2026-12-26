@@ -1,5 +1,5 @@
 -- Casting, bites, the fight and what happens with the fish. A player's game only plays the fight; when, what and how big is decided here.
-local core, inv, people, holds = Sea.core, Sea.inv, Sea.people, Sea.holds
+local inv, people, holds = Sea.inv, Sea.people, Sea.holds
 local fail, notify, flat = Sea.fail, Sea.notify, Sea.flat
 local lines = {}   -- [src] = the line in the water: { id, stage = 'wait'|'bite'|'fight'|'choose', at, from, where, rod, bait, boat, fish }
 local tests = {}   -- [src] = { name, grams } for the staff command
