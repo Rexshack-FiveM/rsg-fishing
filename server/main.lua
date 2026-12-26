@@ -17,10 +17,17 @@ function Sea.kg(grams) return ('%.1f'):format(grams / 1000) end
 function Sea.today() return math.floor(os.time() / 86400) end
 function Sea.flat(a, b) return #(vector2(a.x, a.y) - vector2(b.x, b.y)) end
 
--- Where the player is, when they are on their feet in the normal world. Otherwise nil.
+-- Cuffed or in jail (rsg-police).
+local function held(src)
+    if GetResourceState('rsg-police') ~= 'started' then return false end
+    local ok, yes = pcall(function() return exports['rsg-police']:IsCuffed(src) or exports['rsg-police']:IsJailed(src) end)
+    return ok and yes == true
+end
+
+-- Where the player is, when they are on their feet in the normal world and not held by the police. Otherwise nil.
 function Sea.pos(src)
     local ped = GetPlayerPed(src)
-    if not ped or ped == 0 or core:IsDead(src) ~= false or GetPlayerRoutingBucket(src) ~= 0 or GetVehiclePedIsIn(ped, false) ~= 0 then return end
+    if not ped or ped == 0 or core:IsDead(src) ~= false or GetPlayerRoutingBucket(src) ~= 0 or GetVehiclePedIsIn(ped, false) ~= 0 or held(src) then return end
     return GetEntityCoords(ped), ped
 end
 

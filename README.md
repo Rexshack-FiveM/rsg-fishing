@@ -41,6 +41,9 @@ See DOCS.md for details.
 Uses the shared webhook system of rsg-core, channel `fishing`. Set `set rsg_webhook_fishing "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: licences (`Config.LogLicence`), purchases and sales (`Config.LogSales`), boat rentals (`Config.LogRent`), records (`Config.LogRecords`), and protected fish and police reports (`Config.LogPoaching`).
 
+## 1.0.1: fixes
+A player who is cuffed or in jail (rsg-police) can no longer fish, buy, sell or rent a boat.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

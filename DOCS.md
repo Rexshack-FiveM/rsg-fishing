@@ -101,6 +101,9 @@ Channel `fishing`: `set rsg_webhook_fishing "<url>"`. Events: `licence`, `purcha
 ## To check in game
 The people at the three docks and at Catfish View, where rented boats appear, how the rod sits in the hand and where the line starts, whether casts reach the water from piers and boat decks, whether rivers count as water, and whether you can stand on each boat while it is anchored.
 
+## 1.0.1: fixes
+A player who is cuffed or in jail (rsg-police) can no longer fish, buy, sell or rent a boat.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
