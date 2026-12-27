@@ -107,6 +107,9 @@ A player who is cuffed or in jail (rsg-police) can no longer fish, buy, sell or 
 ## 1.0.2: clean-up
 Unused code is gone. Nothing works differently.
 
+## 1.0.3: fix
+The fishing panel no longer shows the word "null" where it has no place, warning or boat hold to show.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

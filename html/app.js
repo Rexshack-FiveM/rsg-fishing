@@ -27,14 +27,14 @@ function drawPanel(d) {
   const keys = d.stage === 'ready' ? [['LMB', 'key_cast'], ['Q', 'key_bait'], ['X', 'key_stop']] : d.stage === 'wait' ? [['X', 'key_reel_in']]
     : d.stage === 'bite' ? [['LMB', 'key_strike']] : d.stage === 'fight' ? [['LMB', 'key_reel']] : []
   panel.className = d.position === 'left' ? 'left' : 'right'
-  panel.replaceChildren(
+  panel.replaceChildren(...[ // replaceChildren writes a null as the word "null", so the empty lines are taken out
     h('div', { className: 'status' + (d.stage === 'bite' ? ' alert' : '') , textContent: (d.stage === 'bite' ? '! ' : '') + t('stage_' + (['wait', 'bite', 'fight', 'choose'].includes(d.stage) ? d.stage : d.stage === 'ready' ? 'ready' : 'busy')) }),
     d.place ? line('hud_place', t('place_' + d.place)) : null,
     d.empty ? h('div', { className: 'warn small', textContent: '! ' + t('hud_empty') }) : null,
     line('hud_bait', d.bait ? t('item_' + d.bait) + ' ×' + d.baits : '✕ ' + t('hud_no_bait'), d.bait ? '' : 'warn'),
     d.hold ? line('hud_hold', d.hold.kg + ' / ' + d.hold.max + ' kg') : null,
     h('div', { className: 'small ' + (d.licence ? 'good' : 'warn'), textContent: (d.licence ? '✓ ' : '✕ ') + t(d.licence ? 'hud_licence' : 'hud_no_licence') }),
-    h('div', { className: 'keys' }, keys.map(([k, text]) => h('div', {}, h('kbd', { textContent: k }), t(text)))))
+    h('div', { className: 'keys' }, keys.map(([k, text]) => h('div', {}, h('kbd', { textContent: k }), t(text))))].filter(Boolean))
   panel.hidden = false
 }
 
