@@ -133,6 +133,8 @@
   "ui_renew": "%s dagen erbij voor %s",
   "ui_shop": "Visgerei",
   "ui_buy": "Kopen",
+  "ui_less": "Minder",
+  "ui_more": "Meer",
   "ui_rent": "Huren",
   "ui_help": "Gebruik de hengel vanuit je inventaris bij elk strand, elke pier, elk meer of elke rivier. In de schemering en bij regen bijten ze meer, en elke vis heeft zijn favoriete aas en uren.",
   "ui_boats": "Boten voor %s minuten",

@@ -133,6 +133,8 @@
   "ui_renew": "%s Tage mehr für %s",
   "ui_shop": "Angelbedarf",
   "ui_buy": "Kaufen",
+  "ui_less": "Weniger",
+  "ui_more": "Mehr",
   "ui_rent": "Mieten",
   "ui_help": "Benutze die Angel aus deinem Inventar an jedem Strand, Pier, See oder Fluss. In der Dämmerung und bei Regen beißen mehr Fische, und jeder Fisch hat seinen Lieblingsköder und seine Zeiten.",
   "ui_boats": "Boote für %s Minuten",

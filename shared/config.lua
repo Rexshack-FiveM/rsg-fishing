@@ -11,6 +11,7 @@ Config.GroundBlip = { colour = 3, alpha = 70 }               -- the deep-sea fis
 Config.Licence = { price = 300, days = 7, maxDays = 28 }
 
 -- The tackle shop. The licence is not needed to buy.
+Config.MaxPacks = 20 -- things sold in packs (count above 1): how many packs a player can buy at once
 Config.Shop = {
     { item = 'fishing_rod', price = 120 },
     { item = 'deepsea_rod', price = 450 },

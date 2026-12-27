@@ -133,6 +133,8 @@
   "ui_renew": "Adicionar %s dias por %s",
   "ui_shop": "Equipamento de pesca",
   "ui_buy": "Comprar",
+  "ui_less": "Menos",
+  "ui_more": "Mais",
   "ui_rent": "Alugar",
   "ui_help": "Use a vara do seu inventário em qualquer praia, píer, lago ou rio. Ao amanhecer, ao anoitecer e na chuva eles mordem mais, e cada peixe tem sua isca e suas horas favoritas.",
   "ui_boats": "Barcos por %s minutos",

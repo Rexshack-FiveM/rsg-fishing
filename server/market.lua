@@ -5,6 +5,7 @@ local fail, notify, flat = Sea.fail, Sea.notify, Sea.flat
 local function pay(sum) return sum > 0 and math.max(1, math.floor(Economy.Price('fare', math.floor(sum)))) or 0 end
 local function licencePrice() return math.floor(Economy.Price('service', Config.Licence.price)) end
 local function shopPrice(s) return math.floor(Economy.Price('shop', s.price, s.item)) end
+local function maxPacks(s) return (s.count or 1) > 1 and Config.MaxPacks or 1 end
 
 -- What this character can still sell today, in dollars before rsg-economy.
 local function room(p)
@@ -73,7 +74,7 @@ function Sea.view(src)
     local dock, p = Sea.dock(src), people[src]
     if not dock then return fail('err_far') end
     local shop, boats = {}, {}
-    for i, s in ipairs(Config.Shop) do shop[i] = { item = s.item, count = s.count or 1, price = shopPrice(s) } end
+    for i, s in ipairs(Config.Shop) do shop[i] = { item = s.item, count = s.count or 1, price = shopPrice(s), max = maxPacks(s) } end
     for i, b in ipairs(Config.Boats) do boats[i] = { model = b.model, price = Sea.boatPrice(i) } end
     local list, total = summary(catch(src, Docks[dock].npc, false))
     local left = room(p)
@@ -108,10 +109,12 @@ Sea.guarded('licence', function(src)
     return Sea.view(src)
 end)
 
-Sea.guarded('buy', function(src, i)
+Sea.guarded('buy', function(src, i, packs)
     local s = Config.Shop[math.tointeger(i) or 0]
     if not s or not Sea.dock(src) then return fail('err_far') end
-    local count, price = s.count or 1, shopPrice(s)
+    packs = packs == nil and 1 or math.tointeger(packs)
+    if not packs or packs < 1 or packs > maxPacks(s) then return fail('err_generic') end
+    local count, price = (s.count or 1) * packs, shopPrice(s) * packs
     if not inv:CanCarryItem(src, s.item, count) then return fail('err_carry') end
     if not core:RemoveMoney(src, 'cash', price, 'shop:fishing') then return fail('err_money') end
     if not inv:AddItem(src, s.item, count) then
@@ -120,7 +123,7 @@ Sea.guarded('buy', function(src, i)
     end
     Economy.Collect(price, 'shop:fishing')
     Economy.Demand(s.item, count)
-    notify(src, 'bought', 'success', 'money', L('item_' .. s.item), price)
+    notify(src, 'bought', 'success', 'money', L('item_' .. s.item) .. (count > 1 and ' ×' .. count or ''), price)
     Sea.log(Config.LogSales, 'purchase', src, 'Bought at the tackle shop', 'info', { { name = 'Item', value = ('%dx %s'):format(count, s.item) }, { name = 'Paid', value = '$' .. price } })
     return Sea.view(src)
 end)

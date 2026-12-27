@@ -133,6 +133,8 @@
   "ui_renew": "Add %s days for %s",
   "ui_shop": "Tackle",
   "ui_buy": "Buy",
+  "ui_less": "Less",
+  "ui_more": "More",
   "ui_rent": "Rent",
   "ui_help": "Use the rod from your inventory at any beach, pier, lake or river. Dawn, dusk and rain bring more bites, and every fish has its favourite bait and hours.",
   "ui_boats": "Boats for %s minutes",

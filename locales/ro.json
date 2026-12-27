@@ -133,6 +133,8 @@
   "ui_renew": "Adaugă %s zile pentru %s",
   "ui_shop": "Echipament de pescuit",
   "ui_buy": "Cumpără",
+  "ui_less": "Mai puțin",
+  "ui_more": "Mai mult",
   "ui_rent": "Închiriază",
   "ui_help": "Folosește undița din inventar pe orice plajă, ponton, lac sau râu. În zori, la amurg și pe ploaie mușcă mai mult, iar fiecare pește are momeala și orele lui preferate.",
   "ui_boats": "Bărci pentru %s minute",

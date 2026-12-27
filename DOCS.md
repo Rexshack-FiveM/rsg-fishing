@@ -110,6 +110,9 @@ Unused code is gone. Nothing works differently.
 ## 1.0.3: fix
 The fishing panel no longer shows the word "null" where it has no place, warning or boat hold to show.
 
+## 1.1.0: several packs at once
+Bait has a − and + in the tackle shop, so several packs can be bought in one go. The line shows the number of pieces and the total price. `Config.MaxPacks` (20) is the most packs in one purchase. Rods are still bought one at a time.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -133,6 +133,8 @@
   "ui_renew": "Dodaj %s dni za %s",
   "ui_shop": "Sprzęt wędkarski",
   "ui_buy": "Kup",
+  "ui_less": "Mniej",
+  "ui_more": "Więcej",
   "ui_rent": "Wypożycz",
   "ui_help": "Użyj wędki z ekwipunku na dowolnej plaży, molo, jeziorze lub rzece. O świcie, zmierzchu i w deszczu biorą lepiej, a każda ryba ma ulubioną przynętę i pory.",
   "ui_boats": "Łodzie na %s minut",

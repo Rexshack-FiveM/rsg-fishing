@@ -78,6 +78,16 @@ function drawCard(d) {
   else cardTimer = setTimeout(() => { card.hidden = true }, 6000)
 }
 
+// How many packs of a shop line to buy. Only things sold in packs have it.
+const packs = {}
+function stepper(i, s, cash) {
+  const n = packs[i], name = t('item_' + s.item)
+  const step = (key, text, by, off) => h('button', { textContent: text, title: t(key), 'aria-label': t(key) + ': ' + name, 'data-key': key + i, disabled: busy || off, onclick: () => { packs[i] += by; drawPage() } })
+  return h('div', { className: 'step' }, step('ui_less', '−', -1, n < 2), h('b', { textContent: n }), step('ui_more', '+', 1, n >= s.max || cash < s.price * (n + 1)))
+}
+// The number that is chosen now, never more than there is money for.
+const chosen = (i, s, cash) => packs[i] = Math.max(1, Math.min(packs[i] || 1, s.max || 1, Math.floor(cash / Math.max(1, s.price))))
+
 function send(name, data) {
   if (busy) return
   busy = true
@@ -93,8 +103,11 @@ function shopTab(d) {
   return [h('section', { className: 'wide sum' }, h('div', {}, h('h2', { textContent: t('ui_licence') }),
     h('div', { className: has ? 'good' : 'warn', textContent: (has ? '✓ ' : '✕ ') + (has ? t('ui_licence_days', Math.ceil(d.licence / 86400)) : t('ui_licence_none')) })),
   button('licence', t(has ? 'ui_renew' : 'ui_get', d.days, money(d.licencePrice)), () => send('licence'), d.cash < d.licencePrice, !has)),
-  h('section', { className: 'wide' }, h('h2', { textContent: t('ui_shop') }), arr(d.shop).map((s, i) =>
-    row(s.item, t('item_' + s.item) + (s.count > 1 ? ' ×' + s.count : ''), t('about_' + s.item), money(s.price), button('buy' + i, t('ui_buy'), () => send('buy', { index: i + 1 }), d.cash < s.price)))),
+  h('section', { className: 'wide' }, h('h2', { textContent: t('ui_shop') }), arr(d.shop).map((s, i) => {
+    const n = chosen(i, s, d.cash)
+    return row(s.item, t('item_' + s.item) + (s.count > 1 ? ' ×' + s.count * n : ''), t('about_' + s.item), null, s.max > 1 ? stepper(i, s, d.cash) : null, h('b', { textContent: money(s.price * n) }),
+      button('buy' + i, t('ui_buy'), () => send('buy', { index: i + 1, count: n }), d.cash < s.price * n))
+  })),
   h('section', { className: 'wide mut', textContent: t('ui_help') })]
 }
 

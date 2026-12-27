@@ -133,6 +133,8 @@
   "ui_renew": "Ajouter %s jours pour %s",
   "ui_shop": "Matériel de pêche",
   "ui_buy": "Acheter",
+  "ui_less": "Moins",
+  "ui_more": "Plus",
   "ui_rent": "Louer",
   "ui_help": "Utilisez la canne depuis votre inventaire sur toute plage, jetée, lac ou rivière. L'aube, le crépuscule et la pluie donnent plus de touches, et chaque poisson a son appât et ses heures préférés.",
   "ui_boats": "Bateaux pour %s minutes",
