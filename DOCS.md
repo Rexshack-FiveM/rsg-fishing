@@ -113,6 +113,9 @@ The fishing panel no longer shows the word "null" where it has no place, warning
 ## 1.1.0: several packs at once
 Bait has a − and + in the tackle shop, so several packs can be bought in one go. The line shows the number of pieces and the total price. `Config.MaxPacks` (20) is the most packs in one purchase. Rods are still bought one at a time.
 
+## 1.1.1: fixes
+- The price of a boat is paid back to the right character when the boat could not be made and the player left meanwhile. Needs rsg-core 2.24.0.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

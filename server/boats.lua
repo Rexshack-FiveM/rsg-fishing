@@ -63,7 +63,7 @@ Sea.guarded('rent', function(src, i)
     if not core:RemoveMoney(src, 'cash', price, 'service:boat_rental') then return fail('err_money') end
     local ent = makeBoat(b.model, bay)
     if not ent then
-        core:AddMoney(src, 'cash', price, 'refund:boat_rental')
+        core:PayCharacter(cid, 'cash', price, 'refund:boat_rental') -- making it took time, they may have left
         return fail('err_generic')
     end
     Economy.Collect(price, 'service:boat_rental')
